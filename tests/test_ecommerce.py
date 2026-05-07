@@ -134,9 +134,12 @@ def test_login_toggle_to_signin_mode(driver, wait, urls):
 # 12
 def test_signup_flow_creates_account(driver, wait, urls):
     email = _signup(driver, wait, urls["base"])
-    # On success token is set -> useEffect redirects to "/"
-    wait.until(lambda d: d.current_url.rstrip("/").endswith(urls["base"].rstrip("/"))
-               or d.current_url.endswith("/"))
+    # On success the Login component calls setToken + localStorage.setItem("token", ...)
+    # (it does NOT navigate on signup). Verify the token was stored.
+    wait.until(lambda d: d.execute_script(
+        "return localStorage.getItem('token')") not in (None, "", "undefined"))
+    token = driver.execute_script("return localStorage.getItem('token')")
+    assert token and len(token) > 10, f"Expected JWT in localStorage, got: {token!r}"
     assert "@" in email
 
 
