@@ -1,7 +1,8 @@
 # Forever Ecommerce — Selenium Test Suite
 
 Automated UI tests for the Forever MERN ecommerce app, executed in headless Chrome.
-Used as the test stage of the Jenkins pipeline that lives in the application repo.
+Used as the test stage of the Jenkins pipeline in the application repo,
+[allyyahmad/ecommerce-mern](https://github.com/allyyahmad/ecommerce-mern).
 
 ## Layout
 - `tests/` — pytest test modules (17 cases)
@@ -22,13 +23,14 @@ pytest
 ```bash
 docker build -t selenium-tests .
 docker run --rm \
-  -e BASE_URL=http://frontend_jenkins:5175 \
-  -e ADMIN_URL=http://admin_jenkins:5176 \
-  -e API_URL=http://backend_jenkins:4000 \
-  --network ecommerce-mern_default \
+  -e BASE_URL=http://jenkins_frontend:5175 \
+  -e ADMIN_URL=http://jenkins_admin:5176 \
+  -e API_URL=http://jenkins_backend:4000 \
+  --network forever_default \
   selenium-tests
 ```
 
 ## CI
-Triggered by the application repo's Jenkins pipeline. The HTML report is
+Triggered by the [application repo's Jenkins pipeline](https://github.com/allyyahmad/ecommerce-mern#cicd-pipeline),
+which runs this image on the CI stack's Docker network (`forever_default`). The HTML report is
 emailed back to the GitHub user whose push fired the build.

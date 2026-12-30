@@ -5,9 +5,9 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 
-BASE_URL = os.getenv("BASE_URL", "http://frontend_jenkins:5175")
-ADMIN_URL = os.getenv("ADMIN_URL", "http://admin_jenkins:5176")
-API_URL = os.getenv("API_URL", "http://backend_jenkins:4000")
+BASE_URL = os.getenv("BASE_URL", "http://jenkins_frontend:5175")
+ADMIN_URL = os.getenv("ADMIN_URL", "http://jenkins_admin:5176")
+API_URL = os.getenv("API_URL", "http://jenkins_backend:4000")
 
 
 @pytest.fixture(scope="function")
